@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekken 8 offline: frame data, combos and guide</title>
+<style>
+:root{--bg:#14161a;--panel:#1d2026;--line:#2c313a;--text:#e6e8eb;--dim:#9aa3b0;--acc:#f5a524;--good:#4ade80;--bad:#f87171;--h:57px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:var(--bg);z-index:3}
+h1{font-size:16px;margin:0 8px 0 0}
+select,input,button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+button{cursor:pointer}
+button.tab{padding:6px 14px}button.tab.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+input[type=number]{width:70px}input[type=search]{min-width:200px;flex:1}
+label{color:var(--dim);display:flex;gap:6px;align-items:center}
+main{padding:0 16px 40px}
+#info{color:var(--dim);padding:8px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+#fd th{position:sticky;top:var(--h);background:var(--bg);cursor:pointer;color:var(--dim);font-weight:600;z-index:2}
+#fd th:hover{color:var(--text)}
+tr.m:hover{background:var(--panel);cursor:pointer}
+td.in{font-weight:600;color:var(--acc)}
+td.nm{white-space:normal;min-width:140px}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+tr.d td{white-space:pre-wrap;color:var(--dim);background:var(--panel);font-size:13px}
+.chip{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 6px;margin-left:6px;font-size:12px;color:var(--dim)}
+.hide{display:none!important}
+a.vl{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:4px;font-size:12px;color:var(--acc);text-decoration:none;background:var(--bg)}
+a.vl:hover{background:var(--acc);color:#111}
+a.vl.yt{color:#ff6b6b}a.vl.yt:hover{background:#ff6b6b;color:#111}
+a.vl.tk{color:#7dd3fc;border-color:#2a5470}a.vl.tk:hover{background:#7dd3fc;color:#111}
+/* filter chips */
+#fchips{padding:8px 0 2px}
+#fchips .grp{margin:4px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#fchips .gl{color:var(--dim);font-size:12px;min-width:92px}
+button.f{padding:2px 10px;border-radius:12px;font-size:12px;color:var(--dim)}
+button.f.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+/* combos */
+.ch{margin:18px 0 4px;font-size:18px;font-weight:700}
+.ch small{font-weight:400;color:var(--dim);font-size:12px;margin-left:8px}
+.warn{background:#3a2a10;border:1px solid #6b4a12;color:#f5c26b;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13px}
+.sec{margin:14px 0 4px;color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;position:relative}
+.blk .st{font-weight:600}
+.blk .st.g{color:var(--dim);font-weight:700}
+.blk .cb{margin-left:14px;color:var(--text)}
+.blk .cb::before{content:"→ ";color:var(--dim)}
+.dmg{color:var(--acc);font-weight:700;margin-right:4px}
+.blk .tx{color:var(--dim)}
+.blk .vlw{position:absolute;right:10px;top:8px}
+.fn{color:var(--acc);cursor:help;font-size:11px;margin-left:2px}
+.fnl{color:var(--dim);font-size:12px;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+.blk table{margin:4px 0}.blk th{color:var(--dim)}
+/* guide */
+#gd{max-width:900px;padding-top:10px}
+#gd h2{color:var(--acc);margin:28px 0 6px;font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}
+#gd h3{margin:16px 0 4px;font-size:15px}
+#gd p{margin:6px 0}
+#gd table{margin:8px 0}
+#gd td,#gd th{white-space:normal}
+#gd th{color:var(--dim)}
+#gd code,.code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--acc);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+#gd .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+#gd .tip{border-left:3px solid var(--acc);padding:4px 12px;margin:10px 0;background:var(--panel)}
+#gd .toc a{color:var(--acc);margin-right:12px;white-space:nowrap}
+#dec{width:100%;min-width:0}
+#decout div{padding:3px 0;border-bottom:1px dashed var(--line)}
+#decout b{color:var(--acc)}
+footer{padding:16px;color:var(--dim);font-size:12px}
+</style></head><body>
+<header id="hd">
+<h1>Tekken 8 offline</h1>
+<button class="tab on" id="tFD">Frame data</button>
+<button class="tab" id="tCB">Combos</button>
+<button class="tab" id="tMU">Matchup</button>
+<button class="tab" id="tGD">Guide</button>
+<span id="ctl" style="display:contents">
+<select id="ch"></select>
+<input id="q" type="search" placeholder="Search">
+<select id="sec" class="hide"></select>
+<span id="fdctl" style="display:contents">
+<label>Startup ≤ <input id="su" type="number" min="1"></label>
+<label>On block ≤ <input id="bl" type="number"></label>
+</span>
+<button id="reset">Reset</button>
+</span>
+</header>
+<main>
+<div id="quick" class="hide"></div>
+<div id="fchips"></div>
+<div id="info"></div>
+<table id="fd"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table>
+<div id="cb" class="hide"></div>
+<div id="mu" class="hide">
+<h2 style="color:var(--acc);margin:14px 0 4px;font-size:19px">Matchup: what can I do against this move?</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<label>I play <select id="muMe"></select></label>
+<label>Opponent <select id="muOpp"></select></label>
+<label>Search their moves <input id="muQ" type="search" placeholder="input or name, e.g. f+3~3"></label>
+</div>
+<select id="muMove" size="9" style="width:100%;margin-top:8px"></select>
+<div class="warn" style="margin-top:8px">By frames only. Range, pushback, and string follow-ups can make these miss. Test in practice mode.</div>
+<div id="muOut"></div>
+</div>
+<div id="gd" class="hide">
+<h1 style="font-size:24px;margin:10px 0">How to read this (a guide to the guide)</h1>
+<p>Everything here comes from wavu.wiki's own Notation, Frame, Stage break, Heat and Attack pages. Where I am explaining wording that wavu does not formally define, I say so.</p>
+<p class="toc"><a href="#g-start">Quick start</a><a href="#g-row">A move row</a><a href="#g-adv">+ and −</a><a href="#g-hit">Hit codes (a, c, d…)</a><a href="#g-lvl">Hit levels</a><a href="#g-frames">Startup / recovery</a><a href="#g-state">Crush &amp; states</a><a href="#g-notes">Notes phrases</a><a href="#g-tags">Tags &amp; icons</a><a href="#g-input">Inputs</a><a href="#g-combo">Combo pages</a><a href="#g-stage">Walls &amp; floors</a><a href="#g-heat">Heat &amp; Rage</a><a href="#g-words">Other terms</a><a href="#g-mu">Matchup tab</a><a href="#g-dec">Decoder</a></p>
+
+<h2 id="g-start">Quick start</h2>
+<p><b>Frame data tab</b>: every move of a character. Click a row to open its notes and a plain-English translation. The <span class="code">▶ TKMV</span> button opens the TKMV.NET YouTube video of that exact move (matched by the move's in-game name). If TKMV has several videos with the same name (often a Heat version) you get extra small buttons <span class="code">2</span>, <span class="code">3</span>. <span class="code">TKMV list</span> = no video matched, so it opens the character's whole TKMV playlist. <span class="code">wavu</span> = wavu.wiki's own short clip. <span class="code">YT</span> = a plain YouTube search. Videos need the internet; everything else works offline.</p>
+<p><b>Combos tab</b>: wavu's combo page for each character (bread and butter, mini-combos, staples, wall combos…). Search words are AND-ed.</p>
+<p><b>Filter buttons</b> (Frame data tab): click to switch on. Several at once means “all of these”. Hover a column title for a short reminder.</p>
+
+<h2 id="g-row">Reading one row</h2>
+<div class="box">Example, Xiaoyu's <code>df+3</code> (Phoenix Tail): <b>Lvl</b> L · <b>Start</b> i29~30 · <b>Block</b> −23 · <b>Hit</b> +71a (+55) · <b>Dmg</b> 23</div>
+<table><tr><th>Column</th><th>What it tells you</th></tr>
+<tr><td>Input</td><td>The buttons to press (see <a href="#g-input" style="color:var(--acc)">Inputs</a>). <code>AOP.uf,n,3</code> means “from the AOP stance, do uf, n, 3”.</td></tr>
+<tr><td>Name</td><td>The move's name in the game's move list (blank if it has none).</td></tr>
+<tr><td>Lvl</td><td>Hit level: where it hits (high / mid / low…). <code>L</code> = low. See <a href="#g-lvl" style="color:var(--acc)">Hit levels</a>.</td></tr>
+<tr><td>Start</td><td>Startup: <code>i29~30</code> means the move first becomes active (can hit) on frame 29 to 30. Lower = faster.</td></tr>
+<tr><td>Block</td><td>Frame advantage if the opponent <b>blocks</b> it. <code>−23</code> = you are 23 frames behind, so they get a free punish.</td></tr>
+<tr><td>Hit</td><td>Frame advantage if it <b>hits</b>. <code>+71a</code> = you are 71 frames ahead and the opponent is <b>airborne</b> (a launch). The bracket <code>(+55)</code> is a second value for a special case; the move's Notes explain when.</td></tr>
+<tr><td>CH</td><td>The same as Hit but on a <b>counter hit</b> (you hit them while they were starting their own attack). Often empty when it is the same as Hit.</td></tr>
+<tr><td>Dmg</td><td>Damage. Several numbers (<code>8,10,12,20</code>) = damage of each hit in the string; a bracket total may follow.</td></tr>
+<tr><td>Video</td><td>▶ TKMV = TKMV.NET's video of the move. wavu = wavu.wiki's clip. YT = a YouTube search.</td></tr></table>
+<p>The row you open (click it) adds <b>Notes</b>, <b>Crush</b>, <b>Recovery</b>, <b>Total</b>, <b>Alt input</b> and <b>Range</b>, each explained below.</p>
+
+<h2 id="g-adv">What + and − mean (frame advantage)</h2>
+<p>Tekken runs at 60 frames per second, so one <b>frame</b> is about 0.017 seconds. After a move hits or is blocked, the defender is stuck for a moment (<b>hitstun</b> if hit, <b>blockstun</b> if blocked). <b>Frame advantage</b> is the difference between when <i>you</i> recover and when <i>they</i> do.</p>
+<ul><li><code>+7</code> = you can act 7 frames before them. You are “plus”. Good: you go first.</li>
+<li><code>−13</code> = they can act 13 frames before you. You are “minus”. Bad: they go first.</li>
+<li><code>0</code> = even.</li></ul>
+<table><tr><th>Advantage</th><th>Meaning (wavu Frame page)</th></tr>
+<tr><td>+10 or more</td><td>You can combo jabs and other quick moves.</td></tr>
+<tr><td>+6 / +4</td><td>You can usually counter-hit most of their options (+4 may still lose to a sidestep).</td></tr>
+<tr><td>+1</td><td>You can throw a jab and win, but not much else.</td></tr>
+<tr><td>0</td><td>Completely even. Jabs trade.</td></tr>
+<tr><td>−4 to −6</td><td>Hard to counter-attack; −6 or worse makes sidestepping difficult.</td></tr>
+<tr><td>−9 to 0</td><td>“Safe”: the fastest attack (i10) cannot punish you.</td></tr>
+<tr><td>−10 or worse</td><td><b>Punishable</b>: an i10 jab can hit you before you recover.</td></tr>
+<tr><td>−15 or worse</td><td><b>Launch-punishable</b>: most characters have an i15 launcher.</td></tr></table>
+<div class="tip">Rule of thumb: <b>on block</b> a big minus means “I get a free hit”. <b>On hit</b> a big plus means “I can follow up / combo”.</div>
+
+<h2 id="g-hit">The letter after a Hit / Block number (a, b, c, d, g, s, w)</h2>
+<p>It says what state the opponent is in when they recover. Example: <code>+17a</code> = +17 frames and they are airborne.</p>
+<table><tr><th>Letter</th><th>Meaning (wavu Notation page)</th></tr>
+<tr><td><code>a</code></td><td>Opponent <b>floats</b> and recovers <b>grounded</b> (“airborne”): a launch, you can juggle.</td></tr>
+<tr><td><code>b</code></td><td>Opponent recovers <b>back turned</b>.</td></tr>
+<tr><td><code>c</code></td><td>Opponent recovers <b>crouching</b>. Example <code>−2c</code> = you are 2 frames behind and they are forced into a crouch.</td></tr>
+<tr><td><code>d</code></td><td>Opponent is on the ground (“downed”) and recovers grounded: a knockdown.</td></tr>
+<tr><td><code>g</code></td><td>Opponent <b>can guard</b> during their recovery.</td></tr>
+<tr><td><code>s</code></td><td>Opponent floats and recovers <b>standing</b> (a stagger).</td></tr>
+<tr><td><code>w</code></td><td>Advantage from a <b>wall crush</b>; opponent recovers crouching.</td></tr></table>
+<p><code>~</code> in a number means “between these values”: <code>+36a~+44</code> = somewhere from +36 to +44 depending on spacing.</p>
+
+<h2 id="g-lvl">Hit levels (Lvl column)</h2>
+<table><tr><th>Code</th><th>Meaning</th></tr>
+<tr><td><code>h</code></td><td>High: block standing; <b>crouching avoids it</b>.</td></tr>
+<tr><td><code>m</code></td><td>Mid: must be blocked standing (crouching does not avoid it).</td></tr>
+<tr><td><code>l</code></td><td>Low: must be blocked crouching; <b>jumping avoids it</b>.</td></tr>
+<tr><td><code>sm</code>, <code>sl</code></td><td>Special mid / special low: can be blocked standing <i>or</i> crouching.</td></tr>
+<tr><td><code>a</code></td><td>Aerial: only hits an airborne opponent.</td></tr>
+<tr><td><code>H M L SM SL</code> (capitals)</td><td>The same levels, but the move <b>also hits a grounded opponent</b>.</td></tr>
+<tr><td><code>!</code></td><td>Unblockable.</td></tr>
+<tr><td><code>t</code></td><td>Throw. Throws look high or mid; they are not blocked, they are broken (the Notes give the break button).</td></tr>
+<tr><td><code>h,m,m</code> or <code>,m</code></td><td>A string: one level per hit, in order. A leading comma (<code>,m</code>) = this row is a later hit of a longer string.</td></tr></table>
+
+<h2 id="g-frames">Startup, active, recovery, total</h2>
+<ul><li><b>Startup</b>: the wind-up before the move can hit. <b>Active</b>: the frames it can hit. <b>Recovery</b>: the frames afterwards. You cannot block during any of them.</li>
+<li><code>i10</code>: “impact frame”: the move first hits on frame 10. People call this “i10” or “10 frames”. The same notation lets <code>i16~18</code> mean “active on frames 16 to 18”.</li>
+<li><code>r24</code>: 24 frames of <b>recovery</b>. <code>r24 BT</code> = 24 frames of recovery and then you are in BT (back turned).</li>
+<li><code>t</code> / “Total”: all frames from start to finish of the move.</li>
+<li><b>Whiff punish</b>: hitting the opponent while they recover from a move that missed. <b>Frame trap</b>: using a fast move so that a button-press by them (after a small plus on block) loses to yours.</li></ul>
+
+<h2 id="g-state">Crush and states (the Crush line)</h2>
+<p>Some moves are special for a few frames. <code>js9~18</code> means “from frame 9 to 18 of the move you are in the <b>jumping state</b>”. Counts are from the start of the move (or of that hit in a string).</p>
+<table><tr><th>Code</th><th>State</th><th>In practice</th></tr>
+<tr><td><code>js</code></td><td>Jumping state</td><td><b>Low crush</b>: low attacks pass under you.</td></tr>
+<tr><td><code>cs</code></td><td>Crouching state</td><td><b>High crush</b>: high attacks pass over you.</td></tr>
+<tr><td><code>fs</code></td><td>Floating state</td><td>You can be juggled (in the air).</td></tr>
+<tr><td><code>pc</code></td><td>Power crush</td><td>The move absorbs the hit and keeps going. (Reversal Break moves beat power crushes.)</td></tr>
+<tr><td><code>ps</code></td><td>Parry state</td><td>The move has a built-in parry window.</td></tr>
+<tr><td><code>is</code></td><td>Intangible state</td><td>You cannot be hit at all for those frames.</td></tr>
+<tr><td><code>gs</code></td><td>Grounded state</td><td>You are lying on the ground.</td></tr></table>
+<p>So in <code>BT.1,2</code> the line <code>js9~18, fs19~21</code> says: low attacks miss you on frames 9-18, then you are floating on 19-21.</p>
+
+<h2 id="g-notes">Phrases in the Notes</h2>
+<table><tr><th>Phrase</th><th>Meaning</th></tr>
+<tr><td>Combo from 1st hit</td><td>If the first hit lands, the second one cannot be avoided (it combos).</td></tr>
+<tr><td>Combo from 1st CH</td><td>Only guaranteed if the first hit is a <b>counter hit</b>.</td></tr>
+<tr><td>with 7F delay (“Nf delay”)</td><td>The follow-up combos only if you wait about N frames (<b>F = frames</b>) before pressing it. (How wavu words it; not defined on a glossary page.)</td></tr>
+<tr><td>Interrupt with i7 from 1st block</td><td>If the first hit is blocked, there is a gap: the opponent can interrupt with a move that is i7 (7 frames) or faster.</td></tr>
+<tr><td>Move can be delayed by 6F / Input can be delayed by 9F</td><td>You may hold the next input back by up to that many frames. Used to mess with the opponent's timing. (My reading of wavu's wording.)</td></tr>
+<tr><td>Transition to BT / AOP / HYP</td><td>The move ends in that stance. See Inputs.</td></tr>
+<tr><td>N chip damage on block</td><td>Damage the opponent takes even when blocking.</td></tr>
+<tr><td>Consumes NF of remaining Heat time</td><td>Using it drains N frames from your Heat meter.</td></tr>
+<tr><td>Throw break 1+2</td><td>The opponent escapes the throw by pressing 1+2 in time.</td></tr>
+<tr><td>Cancel to … with D</td><td>You can cut the move's recovery by switching to the shown state/button.</td></tr></table>
+
+<h2 id="g-tags">Tags and icons in the Notes</h2>
+<table><tr><th>Tag</th><th>Meaning</th></tr>
+<tr><td>[Tornado]</td><td>Tekken 8's combo extender. Unlike Tailspin it does <b>not</b> break balconies, so you can extend combos at a wall; it also gives less wall carry and easier pick-ups.</td></tr>
+<tr><td>[Tailspin] / [Strong Aerial Tailspin] (SAT)</td><td>Tailspin (“screw”) is the Tekken 7 extender. wavu marks some moves with its own SAT label.</td></tr>
+<tr><td>[Balcony Break] (BB)</td><td>The hit can break a balcony stage section. <b>BB does not mean Bound</b>: Bound is a different, older mechanic (<code>B!</code>).</td></tr>
+<tr><td>[Floor Break] (FB)</td><td>The hit can break the floor (stage hazard).</td></tr>
+<tr><td>[Spike]</td><td>Slams an airborne opponent downward into a knockdown they can only tech by holding back.</td></tr>
+<tr><td>[Homing]</td><td>Large sideways hitbox that re-aims at the opponent: beats sidesteps almost always.</td></tr>
+<tr><td>[Heat Engager]</td><td>A move that activates Heat when it connects.</td></tr>
+<tr><td>[Heat Smash] / [Heat Burst]</td><td>Heat Burst = activates Heat (2+3). Heat Smash = the powerful finisher that uses up the remaining Heat gauge.</td></tr>
+<tr><td>[Rage Art]</td><td>The big low-health move.</td></tr>
+<tr><td>[Reversal Break]</td><td>Ignores parries and power-crush armor.</td></tr>
+<tr><td>[Guard Break]</td><td>Breaks the opponent's guard.</td></tr>
+<tr><td>[Removes Recoverable Health]</td><td>Takes away the part of the health bar that otherwise regenerates.</td></tr>
+<tr><td>[Elbow] [Knee] [Shoulder] [Head] [Weapon]</td><td>Which body part or item does the hitting (wavu labels).</td></tr></table>
+
+<h2 id="g-input">Inputs</h2>
+<table><tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td><code>1 2 3 4</code></td><td>Left punch, right punch, left kick, right kick.</td></tr>
+<tr><td><code>u d f b</code></td><td>Up, down, forward, back. <code>uf df ub db</code> = diagonals. <code>n</code> = neutral (let go).</td></tr>
+<tr><td><code>U D F B</code></td><td>Capital = <b>hold</b> that direction.</td></tr>
+<tr><td><code>+</code></td><td>Press together (<code>1+2</code>).</td></tr>
+<tr><td><code>,</code></td><td>Followed by (<code>1,2</code> = press 1 then 2).</td></tr>
+<tr><td><code>~</code></td><td>Followed immediately (tight timing).</td></tr>
+<tr><td><code>*</code></td><td>Held input.</td></tr>
+<tr><td><code>.</code></td><td>From a stance: <code>BT.2</code> = do 2 while in BT.</td></tr>
+<tr><td><code>ws</code></td><td>While standing (the move you get while getting up from crouch). <code>iws</code> = instant while standing.</td></tr>
+<tr><td><code>FC / hFC</code></td><td>Full crouch / half crouch.</td></tr>
+<tr><td><code>BT</code></td><td>Back turned. <code>CH</code> = counter hit. <code>CL</code> = clean hit (a spacing bonus some moves have). <code>H.</code> = during Heat. <code>R.</code> = during Rage.</td></tr>
+<tr><td><code>ss / cc / dash</code></td><td>Sidestep / crouch cancel / forward dash (<code>f,f</code>).</td></tr>
+<tr><td><code>qcf / qcb / hcf / hcb</code></td><td>Quarter-circle forward (<code>d,df,f</code>) / back; half-circle forward / back.</td></tr>
+<tr><td><code>OTG</code></td><td>The opponent is on the ground.</td></tr></table>
+<p><b>Xiaoyu stances</b> (from her data): <code>AOP.</code> = the “Phoenix” stance (entered with <code>d+1+2</code>); <code>HYP.</code> = Hypnotist (<code>db+1+2</code>); <code>BT.</code> = back turned. The names AOP (Art of Phoenix) and HYP are community abbreviations.</p>
+
+<h2 id="g-combo">Reading the Combos tab</h2>
+<div class="box"><b>[20] f+2+3 (throw)</b><br>→ <b>[+51]</b> f+3,1 &gt; BT.2 &gt; BT.1,2 T! &gt; f,F+3+4 &gt; 3+4</div>
+<ul><li><code>[20]</code> before a starter = the damage that starter does by itself. <code>[+51]</code> before a combo = the <b>extra</b> damage the rest of the combo adds. So this one does about 20 + 51 = 71. (How wavu lays out the pages; the Wall tables say “Damage +11” in the same sense.)</li>
+<li><code>&gt;</code> = next move. <code>T!</code> = Tornado happens here. After a Tornado there is usually a dash or stance move.</li>
+<li>A block groups <b>starters</b> (bold lines, the move that begins the combo) and the combo lines that work after any of them.</li>
+<li><b>Staples</b> = the combos you use most. <b>Bread and butter (BnB)</b> = the main damage combos after a launcher. <b>Mini-combos</b> = short follow-ups after moves that do not launch.</li>
+<li>Small numbers = footnotes (hover or read the line under the block). “Dash” notes often say a different dash is needed depending on the opponent's body size.</li>
+<li><code>(1,2)</code> in brackets = that part is only counted as a counter hit or whiff in the notation, e.g. <code>CH (1,2),4</code> = the last hit is the counter hit. <code>(x3)</code> = repeat 3 times.</li>
+<li>Symbols for results: <code>B!</code> Bound · <code>S!</code> Screw/Tailspin · <code>T!</code> Tornado · <code>W!</code> wall splat · <code>WB!</code> wall break · <code>WBl!</code> wall blast · <code>WBo!</code> wall bound · <code>FB!</code> floor break · <code>FBl!</code> floor blast · <code>BB!</code> balcony break · <code>JG</code> juggle starter · <code>KND</code> knockdown.</li></ul>
+
+<h2 id="g-stage">Walls and floors</h2>
+<table><tr><th>Term</th><th>Meaning (wavu Stage break page)</th></tr>
+<tr><td>Wall splat</td><td>The opponent is slammed into a wall and slides down. They are briefly intangible, then in a wall slump for 6 frames before tech-rolling is possible, so you can often follow up.</td></tr>
+<tr><td>Wall crush (<code>w</code>)</td><td>A wall hit on a crouching recovery: gives advantage written with a <code>w</code> (e.g. “+10g minimum”).</td></tr>
+<tr><td>Wall break / Hard wall break</td><td>Breaking a breakable wall. A hard wall needs one extra hit first. Both take 15 from the opponent's recoverable gauge.</td></tr>
+<tr><td>Wall blast / Wall bound</td><td>Stage hazards that bound the opponent so you can keep comboing (5 unscaled damage). Blast pushes both of you back; bound does not.</td></tr>
+<tr><td>Balcony break</td><td>The same idea on balcony stages.</td></tr>
+<tr><td>Floor break / Hard floor break / Floor blast</td><td>Breaking the floor, usually with a spike or slam on an airborne opponent. It keeps your position, so an off-axis floor break needs an off-axis combo.</td></tr></table>
+
+<h2 id="g-heat">Heat, Rage and damage terms</h2>
+<ul><li><b>Heat Burst</b> (<code>2+3</code>): switches Heat on. <b>Heat Engager</b>: a move that switches Heat on when it connects. <b>Heat Smash</b>: strong attack (same input as Heat Burst) that spends the rest of your Heat gauge. In Heat, attacks deal chip damage on block.</li>
+<li><b>Heat Dash</b>: a quick dash during Heat; the Notes list its advantage.</li>
+<li><b>Rage</b>: low-health power-up; <b>Rage Art</b> is its big special move.</li>
+<li><b>Recoverable damage</b>: the part of a health loss that can come back if you are not hit again. Written <code>[damage; recoverable]</code>. Hits on an airborne opponent in Heat only cause recoverable damage.</li>
+<li><b>Chip damage</b>: damage taken by blocking.</li></ul>
+
+<h2 id="g-words">Other words you will see</h2>
+<ul><li><b>Counter hit (CH)</b>: you hit them while they are in their own attack; more advantage or guaranteed follow-ups.</li>
+<li><b>Clean hit (CL)</b>: a spacing-based bonus some moves give when they hit at the right distance.</li>
+<li><b>Launcher / juggle</b>: a move that sends them airborne so you can hit them again.</li>
+<li><b>Bound</b>: the Tekken 6 / Tag 2 extender where they bounce off the floor (<code>B!</code>).</li>
+<li><b>Homing vs tracking</b>: homing re-aims and catches sidesteps; “tracking” usually only catches one sidestep direction.</li>
+<li><b>Tech roll</b>: a roll after landing so you recover faster. <b>Safe</b> = −9 or better on block. <b>Punish</b> = hitting them for free.</li>
+<li><b>Range</b> (Range line): a distance figure wavu records for the move; bigger = reaches farther (my reading).</li>
+<li><b>Alt input</b>: another way to enter the same move.</li></ul>
+
+<h2 id="g-mu">The Matchup tab</h2>
+<p>Pick <b>who you play</b>, the <b>opponent</b> and one of <b>their moves</b>. The tab then answers three questions from the frame data: what can I do if I <b>block</b> it (a punish if they are −10 or worse; otherwise moves that would beat their jab), what can I do if it <b>whiffs</b> (my moves that start within their recovery frames), and what happens if it <b>hits</b> me. A blocked low leaves you crouching, so only crouch moves (ws / FC) are listed then. Strings are listed only when the data says the second hit combos from the first (some need a short delay between hits, and those are marked). It goes by frames only: range, pushback and string follow-ups can make these miss, so test in practice mode. In the Frame data tab, open a row and press <b>Open in Matchup</b> to jump straight here.</p>
+<h2 id="g-dec">Decoder: paste something you cannot read</h2>
+<p>Paste a code like <code>+17a</code>, <code>i24~25</code>, <code>js9~18</code>, <code>[+51]</code>, or a whole combo like <code>BT.1,2 T! &gt; f,F+3+4</code>.</p>
+<input id="dec" type="search" placeholder="e.g. -13  +17a  i24~25  js9~18  BT.1,2 T! > f,F+3+4">
+<div id="decout" class="box"></div>
+<p style="color:var(--dim)">Source pages: wavu.wiki Notation, Frame, Hit level, Stage break, Heat and Attack. The decoder only knows the symbols above; if it says “not recognised”, look the symbol up in Inputs or the Tags table.</p>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script>
+const COLS=[["Input",0,"The buttons to press. AOP./BT./HYP. = from that stance."],["Name",1,"Name in the move list"],["Lvl",2,"Hit level: h high, m mid, l low, sm/sl special, t throw. Capital = also hits grounded."],["Start",3,"Startup: i15 = first hits on frame 15. Lower = faster."],["Block",4,"Frame advantage if blocked. -10 or worse = punishable, -15 = launch punishable."],["Hit",5,"Frame advantage if it hits. Letter after it = opponent state (a airborne, d down, c crouch...)."],["CH",6,"Same, on counter hit."],["Dmg",7,"Damage (per hit if several numbers)"],["Video",-1,"TKMV = TKMV.NET video of this move. wavu = wavu.wiki clip. YT = YouTube search."]];
+const D=window.DATA,C=window.COMBOS||{};
+const $=id=>document.getElementById(id);
+const num=s=>{const m=/[-+]?\d+/.exec(s||"");return m?parseInt(m[0],10):null};
+let mode="fd",sortCol=null,sortDir=1,open=new Set(),active=new Set();
+const chSel=$("ch");
+const YT=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const WV=p=>"https://wavu.wiki/w/images/"+p;
+function fillChars(){const keep=chSel.value;chSel.textContent="";chSel.add(new Option("All characters","*"));
+  Object.keys(D).filter(k=>mode==="fd"||C[k]).sort((a,b)=>D[a].name.localeCompare(D[b].name)).forEach(k=>chSel.add(new Option(D[k].name+" ("+(mode==="fd"?D[k].moves.length:C[k].count)+")",k)));
+  if([...chSel.options].some(o=>o.value===keep))chSel.value=keep}
+const secName=h=>h.split(" › ")[0];
+const secKey=h=>secName(h).toLowerCase().replace(/[^a-z]/g,"");
+(function(){const cnt={},disp={};Object.values(C).forEach(c=>c.sections.forEach(([h])=>{const k=secKey(h);cnt[k]=(cnt[k]||0)+1;disp[k]=disp[k]||secName(h)}));
+  const s=$("sec");s.add(new Option("All sections",""));Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).filter(k=>cnt[k]>=3).forEach(k=>s.add(new Option(disp[k],k)))})();
+const head=$("head");
+COLS.forEach(([n,ci,tip])=>{const th=document.createElement("th");th.textContent=n;th.title=tip;if(ci>=0)th.onclick=()=>{sortDir=(sortCol===ci)?-sortDir:1;sortCol=ci;render()};head.appendChild(th)});
+/* ---------- filter chips ---------- */
+const tx=m=>(m[8]+" "+m[5]+" "+m[6]).toLowerCase();
+const FILTERS=[
+ ["Move type",[
+  ["launch","Launcher",m=>/\da(?![a-z])/i.test(m[5]+" "+m[6])],
+  ["knock","Knockdown",m=>/\dd(?![a-z])/i.test(m[5]+" "+m[6])],
+  ["low","Low",m=>/l/i.test(m[2]||"")],
+  ["throw","Throw",m=>/t/i.test(m[2]||"")||/throw/.test(tx(m))],
+  ["mid","Mid",m=>/m/i.test(m[2]||"")],
+  ["high","High",m=>/h/i.test(m[2]||"")]]],
+ ["Extenders",[
+  ["tornado","Tornado",m=>/\[tornado\]/.test(tx(m))],
+  ["tailspin","Tailspin / SAT",m=>/\[tailspin\]|\[strong aerial tailspin\]/.test(tx(m))],
+  ["spike","Spike",m=>/\[spike\]/.test(tx(m))],
+  ["homing","Homing",m=>/\[homing\]/.test(tx(m))]]],
+ ["Stage",[
+  ["wall","Wall (splat / crush)",m=>/wall/.test(tx(m))],
+  ["splat","Wall splat",m=>/splat/.test(tx(m))],
+  ["balcony","Balcony Break",m=>/balcony break/.test(tx(m))],
+  ["floor","Floor Break",m=>/floor (break|blast)/.test(tx(m))]]],
+ ["Heat / Rage",[
+  ["engager","Heat Engager",m=>/\[heat engager\]/.test(tx(m))],
+  ["smash","Heat Smash",m=>/\[heat smash\]/.test(tx(m))],
+  ["burst","Heat Burst",m=>/\[heat burst\]/.test(tx(m))],
+  ["dash","Heat Dash options",m=>/heat dash:/.test(tx(m))],
+  ["rage","Rage Art",m=>/\[rage art\]/.test(tx(m))]]],
+ ["Special",[
+  ["reversal","Reversal Break",m=>/\[reversal break\]/.test(tx(m))],
+  ["guard","Guard Break",m=>/\[guard break\]/.test(tx(m))],
+  ["recov","Removes recoverable health",m=>/removes recoverable health/.test(tx(m))],
+  ["pc","Power crush",m=>/\bpc\d/.test(m[9])],
+  ["js","Low crush",m=>/\bjs\d/.test(m[9])],
+  ["cs","High crush",m=>/\bcs\d/.test(m[9])],
+  ["is","Intangible",m=>/\bis\d/.test(m[9])]]],
+ ["Frames",[
+  ["fast","Fast (i12 or less)",m=>{const s=num(m[3]);return s!==null&&s<=12}],
+  ["safe","Safe on block (-9 or better)",m=>{const b=num(m[4]);return b!==null&&b>=-9}],
+  ["plus","Plus on block",m=>{const b=num(m[4]);return b!==null&&b>=1}],
+  ["pun","Punishable (-10 or worse)",m=>{const b=num(m[4]);return b!==null&&b<=-10}],
+  ["lpun","Launch-punishable (-15)",m=>{const b=num(m[4]);return b!==null&&b<=-15}]]],
+ ["Extras",[
+  ["tkmv","Has TKMV video",m=>!!m[15]],
+  ["video","Has wavu clip",m=>!!m[14]]]]];
+const FMAP={};
+(function(){const box=$("fchips");FILTERS.forEach(([g,list])=>{const d=document.createElement("div");d.className="grp";const l=document.createElement("span");l.className="gl";l.textContent=g;d.appendChild(l);
+  list.forEach(([k,label,fn])=>{FMAP[k]=fn;const b=document.createElement("button");b.className="f";b.textContent=label;b.onclick=()=>{active.has(k)?active.delete(k):active.add(k);b.classList.toggle("on",active.has(k));render()};b.dataset.k=k;d.appendChild(b)});box.appendChild(d)})})();
+function matches(m,q,su,bl){
+  if(q){const t=q.toLowerCase();if(!(m[0].toLowerCase().includes(t)||m[1].toLowerCase().includes(t)||m[8].toLowerCase().includes(t)))return false}
+  if(su!==null){const s=num(m[3]);if(s===null||s>su)return false}
+  if(bl!==null){const b=num(m[4]);if(b===null||b>bl)return false}
+  for(const k of active)if(!FMAP[k](m))return false;
+  return true;
+}
+function cls(v){const n=num(v);return n===null?"":(n<0?"neg":"pos")}
+/* plain-English helpers */
+const STATE={a:"opponent is airborne (juggle)",b:"opponent recovers back turned",c:"opponent recovers crouching",d:"opponent is knocked down",g:"opponent can guard",s:"opponent staggers, recovers standing",w:"wall crush, opponent recovers crouching"};
+function advPlain(v,isBlock){
+  const m=/([-+]?\d+)([abcdgsw])?/.exec(v||"");if(!m)return "";
+  const n=parseInt(m[1],10);let s=n>0?"you recover "+n+" frames earlier than them":n<0?"they recover "+(-n)+" frames earlier than you":"even";
+  if(m[2])s+="; "+STATE[m[2]];
+  if(isBlock){if(n<=-15)s+="; LAUNCH-punishable";else if(n<=-10)s+="; punishable";else if(n>=1)s+="; plus on block";else s+="; safe"}
+  return s}
+const SN={js:"jumping state (low crush)",cs:"crouching state (high crush)",fs:"floating state",pc:"power crush",ps:"parry state",is:"intangible",gs:"grounded"};
+function crushPlain(v){return (v||"").split(/[,\s]+/).filter(Boolean).map(t=>{const m=/^([a-z]{2})(\d+)(?:~(\d+))?$/.exec(t);return m&&SN[m[1]]?SN[m[1]]+" on frames "+m[2]+(m[3]?" to "+m[3]:" onward"):t}).join("; ")}
+function link(txt,href,cls){const a=document.createElement("a");a.className="vl"+(cls?" "+cls:"");a.textContent=txt;a.href=href;a.target="_blank";a.rel="noopener";a.onclick=e=>e.stopPropagation();return a}
+const PUN=null;(()=>{const X=D.xiaoyu;if(!X)return null;
+  const f=l=>l.map(i=>X.moves.find(m=>m[0]===i)).filter(Boolean).map(m=>({i:m[0],s:num(m[3]),l:/\da(?![a-z])/i.test(m[5]),h:/^h/i.test(m[2])})).filter(p=>p.s!==null);
+  return {st:f(["1","2","4","f+1+2","3","b+1+2"]),cr:f(["ws4","WS.4","ws.4","WS4","ws+4"])}})();
+function punish(m,slug){
+  if(!PUN||slug==="xiaoyu")return "";const b=num(m[4]);if(b===null||b>-10)return "";
+  const low=(m[2]||"").split(",").pop().trim().toLowerCase()==="l";
+  const c=(low?PUN.cr:PUN.st).filter(p=>p.s<=-b);if(!c.length)return low?"crouch: nothing fast enough":"";
+  c.sort((x,y)=>(y.l-x.l)||(y.s-x.s));const p=c[0];
+  let t=p.i+" (i"+p.s+(p.l?", launch":"")+(p.h?", high":"")+")";
+  if(p.h){const a=c.find(q=>!q.h);if(a)t+=" or "+a.i+" (i"+a.s+(a.l?", launch":"")+")"}
+  return (low?"from crouch: ":"")+t}
+const TK=window.TKMV||{};
+function tkLinks(td,slug,m){
+  const ids=(m[15]||"").split(",").filter(Boolean),pl=TK[slug];
+  if(ids.length&&pl){ids.forEach((v,i)=>{const a=link(i===0?"▶ TKMV":String(i+1),"https://www.youtube.com/watch?v="+v+"&list="+pl,"tk");
+      a.title=i===0?"TKMV.NET video of this move":"TKMV has several videos with this move name (for example a Heat version)";td.appendChild(a)})}
+  else if(pl){const a=link("TKMV list","https://www.youtube.com/playlist?list="+pl,"tk");a.title="No video matched this move's name. Opens the character's whole TKMV playlist.";td.appendChild(a)}
+}
+function renderFD(){
+  const q=$("q").value.trim(),su=$("su").value===""?null:+$("su").value,bl=$("bl").value===""?null:+$("bl").value,sel=chSel.value;
+  const keys=sel==="*"?Object.keys(D):[sel];
+  let rows=[];
+  keys.forEach(k=>D[k].moves.forEach((m,i)=>{if(matches(m,q,su,bl))rows.push({k,i,m})}));
+  if(sortCol!==null){const ci=sortCol;const numeric=[3,4,5,6,7].includes(ci);
+    rows.sort((a,b)=>{let x=a.m[ci],y=b.m[ci];if(numeric){x=num(x);y=num(y);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;return (x-y)*sortDir}return x.localeCompare(y)*sortDir})}
+  const tb=$("body");tb.textContent="";
+  const LIMIT=1200;
+  rows.slice(0,LIMIT).forEach(r=>{
+    const tr=document.createElement("tr");tr.className="m";
+    COLS.forEach(([n,ci])=>{const td=document.createElement("td");
+      if(ci>=0){td.textContent=r.m[ci];
+        if(ci===0)td.className="in";if(ci===1)td.className="nm";if(ci===4||ci===5)td.className=cls(r.m[ci]);
+        if(ci===0&&sel==="*"){const c=document.createElement("span");c.className="chip";c.textContent=D[r.k].name;td.appendChild(c)}}
+      else if(ci===-2){td.textContent=punish(r.m,r.k);td.style.color="var(--acc)"}
+      else{tkLinks(td,r.k,r.m);
+        if(r.m[14]){const w=link("wavu",WV(r.m[14]));w.title="wavu.wiki's short clip of this move";td.appendChild(w)}
+        const y=link("YT",YT("Tekken 8 "+D[r.k].name+" "+(r.m[1]||r.m[0])),"yt");y.title="YouTube search";td.appendChild(y)}
+      tr.appendChild(td)});
+    const key=r.k+":"+r.i;
+    tr.onclick=()=>{open.has(key)?open.delete(key):open.add(key);render()};
+    tb.appendChild(tr);
+    if(open.has(key)){const d=document.createElement("tr");d.className="d";const td=document.createElement("td");td.colSpan=COLS.length;
+      const m=r.m;const parts=[];
+      if(m[4])parts.push("On block: "+advPlain(m[4],true));
+      const pu=punish(m,r.k);if(pu)parts.push("Xiaoyu punish (by frames only): "+pu);
+      if(m[5])parts.push("On hit: "+advPlain(m[5],false));
+      if(m[6])parts.push("On counter hit: "+advPlain(m[6],false));
+      if(m[9])parts.push("Crush: "+m[9]+"   →   "+crushPlain(m[9]));
+      [["Notes",8],["Recovery",10],["Total frames",11],["Alt input",12],["Range",13]].forEach(([n,ci])=>{if(m[ci])parts.push(n+": "+m[ci])});
+      td.textContent=parts.join("\n")||"(no extra notes)";
+      const bw=document.createElement("div"),bb=document.createElement("button");bb.textContent="Open in Matchup";bb.style.marginTop="8px";
+      bb.onclick=e=>{e.stopPropagation();openMatchup(r.k,r.i)};bw.appendChild(bb);td.appendChild(bw);d.appendChild(td);tb.appendChild(d)}
+  });
+  $("info").textContent=rows.length+" move(s)"+(rows.length>LIMIT?" (showing first "+LIMIT+"; narrow the search)":"")+" - click a row for notes and a plain-English translation";
+}
+/* ---------- combos ---------- */
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function richText(parent,text,notes,used){
+  const parts=text.split(/⟦(\d+)⟧/);
+  for(let i=0;i<parts.length;i++){
+    if(i%2===0){if(parts[i])parent.appendChild(document.createTextNode(parts[i]))}
+    else{const n=+parts[i];const s=mk("sup","fn",String(n));s.title=notes[n-1]||"";parent.appendChild(s);used.add(n)}
+  }
+}
+function blocksOf(items){
+  const out=[];let cur=null;
+  const push=()=>{if(cur&&(cur.h.length||cur.c.length))out.push(cur);cur=null};
+  items.forEach(it=>{
+    const [t,d,x]=it;
+    if(t==="s"){if(cur&&cur.c.length)push();cur=cur||{h:[],c:[]};cur.h.push(it)}
+    else if(t==="c"){cur=cur||{h:[],c:[]};cur.c.push(it)}
+    else{push();out.push({x:it})}
+  });
+  push();return out;
+}
+function blockText(b){
+  if(b.x)return b.x[0]==="tbl"?(b.x[2].h.join(" ")+" "+b.x[2].r.map(r=>r.join(" ")).join(" ")):b.x[2];
+  return b.h.concat(b.c).map(i=>i[2]).join(" ");
+}
+function renderBlock(b,notes,charName){
+  const used=new Set();const div=mk("div","blk");
+  if(b.x){const [t,d,x]=b.x;
+    if(t==="tbl"){const tb=mk("table");if(x.h.length){const tr=mk("tr");x.h.forEach(h=>{const th=mk("th");richText(th,h,notes,used);tr.appendChild(th)});tb.appendChild(tr)}
+      x.r.forEach(r=>{const tr=mk("tr");r.forEach(c=>{const td=mk("td");richText(td,c,notes,used);tr.appendChild(td)});tb.appendChild(tr)});div.appendChild(tb)}
+    else{const e=mk("div","tx");richText(e,(t==="b"?"• ":"")+x,notes,used);div.appendChild(e)}
+  }else{
+    const w=mk("span","vlw");const first=(b.h[0]||b.c[0])[2].replace(/⟦\d+⟧/g,"").replace(/^\[[^\]]*\]\s*/,"");
+    w.appendChild(link("YT search",YT("Tekken 8 "+charName+" combo "+first),"yt"));div.appendChild(w);
+    b.h.forEach(([t,d,x])=>{const e=mk("div","st"+(/^\[/.test(x)?"":" g"));addDmg(e,x,notes,used);div.appendChild(e)});
+    b.c.forEach(([t,d,x])=>{const e=mk("div","cb");e.style.marginLeft=(14*d)+"px";addDmg(e,x,notes,used);div.appendChild(e)});
+  }
+  if(used.size){const f=mk("div","fnl");f.textContent=[...used].sort((a,b)=>a-b).map(n=>n+": "+(notes[n-1]||"")).join("   ");div.appendChild(f)}
+  return div;
+}
+function addDmg(e,x,notes,used){
+  const m=/^(\[[^\]]*\])\s*(.*)$/.exec(x);
+  if(m){e.appendChild(mk("span","dmg",m[1]));richText(e,m[2],notes,used)}else richText(e,x,notes,used);
+}
+function renderCB(){
+  const q=$("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean),sk=$("sec").value,sel=chSel.value;
+  const root=$("cb");root.textContent="";
+  const keys=(sel==="*"?Object.keys(C):[sel]).filter(k=>C[k]).sort((a,b)=>D[a].name.localeCompare(D[b].name));
+  let shown=0,total=0;const LIMIT=600;let truncated=false;
+  keys.forEach(k=>{
+    const c=C[k];const frag=document.createDocumentFragment();let any=false;
+    c.sections.forEach(([h,lv,items])=>{
+      if(sk&&secKey(h)!==sk)return;
+      const bl=blocksOf(items).filter(b=>{const t=(h+" "+blockText(b)).toLowerCase();return q.every(w=>t.includes(w))});
+      if(!bl.length)return;
+      const s=mk("div","sec",h);const sub=document.createDocumentFragment();let n=0;
+      bl.forEach(b=>{total++;if(shown>=LIMIT){truncated=true;return}shown++;n++;sub.appendChild(renderBlock(b,c.notes,D[k].name))});
+      if(n){frag.appendChild(s);frag.appendChild(sub);any=true}
+    });
+    if(any||(!q.length&&!sk)){
+      const t=mk("div","ch",D[k].name);const sm=mk("small","",c.count+" combo lines · wavu page last edited "+(c.edited||"?"));t.appendChild(sm);root.appendChild(t);
+      if(c.outdated)root.appendChild(mk("div","warn","Heads-up: this wavu page still uses old Tekken 7 notation (d/f, u/f ...), so it is probably outdated for Tekken 8."));
+      if(!any)root.appendChild(mk("div","tx","(no matches)"));
+      root.appendChild(frag);
+    }
+  });
+  $("info").textContent=total+" block(s) of combos"+(truncated?" (showing first "+LIMIT+"; narrow the search or pick one character)":"")+" - each block = starter(s) followed by its combo lines";
+}
+/* ---------- guide decoder ---------- */
+const DIR={u:"up",d:"down",f:"forward",b:"back",uf:"up-forward",df:"down-forward",ub:"up-back",db:"down-back",n:"neutral"};
+const BTN={1:"1 (left punch)",2:"2 (right punch)",3:"3 (left kick)",4:"4 (right kick)"};
+const WORDS={"T!":"Tornado happens here","B!":"Bound","S!":"Screw / Tailspin","W!":"Wall splat","WB!":"Wall break","WBl!":"Wall blast","WBo!":"Wall bound","F!":"Floor break","FB!":"Floor break","FBl!":"Floor blast","BB!":"Balcony break","JG":"Juggle starter","KND":"Knockdown",CH:"Counter hit",CL:"Clean hit",BT:"Back turned",AOP:"Xiaoyu's Phoenix stance",HYP:"Xiaoyu's Hypnotist stance",FC:"Full crouch",hFC:"Half crouch",ws:"While standing",WS:"While standing",iws:"Instant while standing",ss:"Sidestep",SS:"Sidestep",cc:"Crouch cancel",dash:"Dash (f,f)",Dash:"Dash (f,f)",OTG:"Opponent on the ground",H:"During Heat",R:"During Rage",P:"After a successful parry",J:"Jumping",WR:"While running",">":"then (next move)"};
+function atom(a){let hold=/^[UDFB]+$/.test(a);const k=a.toLowerCase();if(DIR[k])return (hold?"hold ":"")+DIR[k];if(/^[1-4]$/.test(a))return BTN[a];return null}
+function moveWords(s){
+  const seq=s.split(",").map(part=>{const atoms=part.split(/[+#]/).map(a=>{const m=/^([^~*]*)([~*])?$/.exec(a);return atom(a)||atom(a.replace(/[~*]/g,""))||a});return atoms.join(" + ")});
+  return seq.join("  →  ")}
+function explain(tok){
+  let m;
+  if((m=/^\[(\d+)\]$/.exec(tok)))return "damage of the starter: "+m[1];
+  if((m=/^\[\+(\d+)\]$/.exec(tok)))return "extra damage the combo adds after the starter: "+m[1];
+  if((m=/^([+-])(\d+)([abcdgsw])?(?:~([+-]?\d+)([abcdgsw])?)?$/.exec(tok))){const n=parseInt(m[1]+m[2],10);return advPlain(tok,false)+(m[4]?" (varies up to "+m[4]+")":"")+(n<0?" — if this is Block: "+(n<=-15?"launch-punishable":n<=-10?"punishable":"safe"):"")}
+  if((m=/^i(\d+)(?:~(\d+))?$/.exec(tok)))return "active (can hit) on frame "+m[1]+(m[2]?" to "+m[2]:"")+" — the number is the startup speed";
+  if((m=/^r(\d+)$/.exec(tok)))return m[1]+" frames of recovery";
+  if((m=/^t(\d+)$/.exec(tok)))return m[1]+" total frames";
+  if((m=/^([a-z]{2})(\d+)(?:~(\d+))?$/.exec(tok))&&SN[m[1]])return SN[m[1]]+" on frames "+m[2]+(m[3]?" to "+m[3]:" onward");
+  if((m=/^(\d+)F$/i.exec(tok)))return m[1]+" frames (delay)";
+  if(WORDS[tok])return WORDS[tok];
+  const st=/^([A-Za-z]+)\.(.+)$/.exec(tok);
+  if(st&&(WORDS[st[1]]||/^[A-Z]{2,4}$/.test(st[1])))return "from "+(WORDS[st[1]]||st[1]+" stance")+": "+moveWords(st[2]);
+  if(/^[1-4udfbUDFBn+,~*#]+$/.test(tok))return moveWords(tok);
+  return null}
+function runDecoder(){
+  const s=$("dec").value.trim(),out=$("decout");out.textContent="";
+  if(!s){out.textContent="(nothing to decode yet)";return}
+  s.split(/\s+/).filter(Boolean).forEach(t=>{
+    t=t.replace(/,+$/,"");if(!t)return;
+    const r=explain(t.replace(/[()]/g,""));const d=document.createElement("div");
+    const b=document.createElement("b");b.textContent=t;d.appendChild(b);d.appendChild(document.createTextNode("   "+(r||"not recognised - look it up in the Inputs or Tags sections")));out.appendChild(d)});
+}
+$("dec").addEventListener("input",runDecoder);
+/* ---------- matchup ---------- */
+const MU={ready:false},MYC={};
+const STANCE=/^\(?[A-Za-z0-9 ]+?\)?\./;
+const segs=lv=>(lv||"").split(",").map(x=>x.trim()).filter(Boolean);
+const suOf=m=>{const x=/i(\d+)/.exec(m[3]||"");return x?+x[1]:null};
+const sumN=s=>((s||"").match(/\d+/g)||[]).reduce((a,b)=>a+(+b),0);
+const isLaunch=m=>/\da(?![a-z])/i.test(m[5]||"");
+const lateHit=m=>(m[2]||"").trim().startsWith(",");
+function myCands(slug){
+  if(MYC[slug])return MYC[slug];
+  const mv=D[slug].moves,by={};mv.forEach(m=>{if(!(m[0] in by))by[m[0]]=m});
+  const st=[],cr=[];
+  mv.forEach(m=>{
+    const inp=m[0],pre=STANCE.exec(inp);let kind=null;
+    if(!pre)kind=/^ws/i.test(inp)?"cr":"st";
+    else if(/^(ws|fc)\./i.test(pre[0]))kind="cr";
+    if(!kind)return;
+    const notes=m[8]||"";let root=m,str=false;
+    if(lateHit(m)){
+      if(!/combo from 1st hit/i.test(notes)||/10-hit combo/i.test(notes))return;
+      str=true;root=null;const parts=inp.split(",");
+      for(let k=1;k<parts.length;k++){const c=by[parts.slice(0,k).join(",")];if(c&&!lateHit(c)){root=c;break}}
+      if(!root)return;
+    }
+    const su=suOf(root);if(su===null)return;
+    if(segs(root[2]).concat(segs(m[2])).some(x=>x.toLowerCase()==="t"))return;
+    const c={inp,name:m[1]||"",su,launch:isLaunch(m),dmg:sumN(m[7])+(str?sumN(root[7]):0),l1:(segs(root[2])[0]||"").toLowerCase(),str,rng:m[13]||"",hit:m[5]||"",dly:/combo from 1st hit with \d+f delay/i.test(notes)};
+    (kind==="st"?st:cr).push(c);
+  });
+  const srt=(a,b)=>(b.launch-a.launch)||(b.dmg-a.dmg)||(a.su-b.su);
+  st.sort(srt);cr.sort(srt);
+  return MYC[slug]={st,cr};
+}
+function candTable(list,limit){
+  const t=mk("table"),h=mk("tr");["Input","Name","Start","On hit","Dmg","Range"].forEach(x=>h.appendChild(mk("th","",x)));t.appendChild(h);
+  list.slice(0,limit).forEach(c=>{const r=mk("tr");
+    r.appendChild(mk("td","in",c.inp+(c.str?(c.dly?"  (string, needs a delay)":"  (string)"):"")));r.appendChild(mk("td","nm",c.name));r.appendChild(mk("td","","i"+c.su));
+    r.appendChild(mk("td",c.launch?"pos":"",c.hit+(c.launch?"  LAUNCH":"")));r.appendChild(mk("td","",c.dmg?String(c.dmg):""));r.appendChild(mk("td","",c.rng));t.appendChild(r)});
+  const w=mk("div");w.appendChild(t);
+  if(list.length>limit)w.appendChild(mk("div","tx","... and "+(list.length-limit)+" more (best first: launchers, then damage)."));
+  return w}
+const HM={a:"you are launched (airborne): expect a juggle combo",d:"you are knocked down",c:"you are forced to crouch",s:"you stagger and recover standing",b:"you recover back turned",g:"you can block during your recovery",w:"wall crush: you recover crouching"};
+function hitMe(v){
+  const x=/([-+]?\d+)([abcdgsw])?/.exec(v||"");if(!x)return "";
+  const n=parseInt(x[1],10);
+  let s=n>0?"they recover "+n+" frame"+(n>1?"s":"")+" before you (their turn)":n<0?"you recover "+(-n)+" frame"+(-n>1?"s":"")+" before them (your turn)":"even";
+  if(x[2])s+="; "+HM[x[2]];
+  if(/~/.test(v))s+="; varies ("+v.trim()+")";
+  if(/\(/.test(v))s+="; the bracket is a second value for a special case (see their Notes)";
+  return s}
+function fillMuMoves(){
+  const opp=$("muOpp").value,q=$("muQ").value.trim().toLowerCase(),s=$("muMove"),prev=s.value;s.textContent="";
+  D[opp].moves.forEach((m,i)=>{
+    if(q&&!(m[0].toLowerCase().includes(q)||(m[1]||"").toLowerCase().includes(q)))return;
+    s.add(new Option(m[0]+(m[1]?"  ·  "+m[1]:"")+"   ["+(m[2]||"?")+", block "+(m[4]||"?")+"]",String(i)))});
+  if([...s.options].some(o=>o.value===prev))s.value=prev;else if(s.options.length)s.selectedIndex=0;
+}
+function initMU(){
+  if(MU.ready)return;MU.ready=true;
+  const keys=Object.keys(D).sort((a,b)=>D[a].name.localeCompare(D[b].name));
+  [["muMe",LS.get("t8me")||"alisa"],["muOpp",LS.get("t8opp")||"anna"]].forEach(([id,def])=>{
+    const s=$(id);keys.forEach(k=>s.add(new Option(D[k].name,k)));s.value=D[def]?def:keys[0]});
+  $("muMe").onchange=renderMU;$("muMove").onchange=renderMU;
+  $("muOpp").onchange=()=>{fillMuMoves();renderMU()};
+  $("muQ").oninput=()=>{fillMuMoves();renderMU()};
+  fillMuMoves();
+}
+function renderMU(){
+  if(!MU.ready)return;
+  const me=$("muMe").value,opp=$("muOpp").value,idx=$("muMove").value,out=$("muOut");
+  LS.set("t8me",me);LS.set("t8opp",opp);out.textContent="";
+  if(idx===""||!D[opp]){out.appendChild(mk("div","tx","Pick one of their moves above."));return}
+  const m=D[opp].moves[+idx],C=myCands(me),mine=D[me].name;
+  const S=title=>{out.appendChild(mk("div","sec",title));const b=mk("div","blk");out.appendChild(b);return b};
+  const card=mk("div","blk");
+  card.appendChild(mk("div","st",D[opp].name+": "+m[0]+(m[1]?"  ·  "+m[1]:"")));
+  card.appendChild(mk("div","tx","Level "+(m[2]||"?")+" · startup "+(m[3]||"?")+" · block "+(m[4]||"?")+" · hit "+(m[5]||"?")+(m[6]?" · counter hit "+m[6]:"")+" · recovery "+(m[10]||"?")+(m[13]?" · range "+m[13]:"")));
+  if(m[8]){const n=mk("div","tx",m[8]);n.style.whiteSpace="pre-wrap";card.appendChild(n)}
+  out.appendChild(card);
+  /* 1. block */
+  const b1=S("If you BLOCK it (you play "+mine+")");
+  const N=num(m[4]),lastLow=(segs(m[2]).pop()||"").toLowerCase()==="l",fcRec=/FC/.test(m[10]||"");
+  let pool=lastLow?C.cr:C.st;if(fcRec)pool=pool.filter(c=>c.l1!=="h");
+  if(N===null)b1.appendChild(mk("div","tx","No block value in the data for this move."));
+  else{
+    if(/~/.test(m[4]||""))b1.appendChild(mk("div","tx","Block value varies ("+m[4].trim()+"); the first number ("+N+") is used."));
+    if(N<=-10||(N<=-1)){
+      const punish=N<=-10,need=punish?-N:-N+9,l=pool.filter(c=>c.su<=need);
+      if(punish)b1.appendChild(mk("div","st neg","PUNISHABLE: they are "+N+" on block"+(N<=-15?" (launch-punishable)":"")+". Your moves with startup i"+need+" or faster:"));
+      else b1.appendChild(mk("div","st","Not punishable (they are "+N+" on block), so no guaranteed hit. It is your turn though. These moves (startup i"+need+" or faster) would beat their fastest jab (i10) if they press a button:"));
+      if(lastLow)b1.appendChild(mk("div","tx","Their last hit is a low, so blocking it leaves you crouching: only moves you can do from crouch (ws / FC) are listed."));
+      if(fcRec)b1.appendChild(mk("div","tx","They recover crouching, so your moves that start with a high hit were left out."));
+      b1.appendChild(l.length?candTable(l,punish?20:12):mk("div","tx","None of your moves in the data are fast enough."));
+    }else{
+      b1.appendChild(mk("div","st","It is their turn (they are "+(N>0?"+":"")+N+" on block)."));
+      b1.appendChild(mk("div","tx",N<=5?"Keep blocking. A sidestep may also work (they are only "+(N>0?"+":"")+N+").":"Keep blocking. They are +"+N+", so sidestepping is not realistic."));
+    }
+  }
+  /* 2. whiff */
+  const b2=S("If it WHIFFS (whiff punish with "+mine+")");
+  const R=/r(\d+)/.exec(m[10]||"");
+  if(!R)b2.appendChild(mk("div","tx","Recovery frames are not in the data for this move, so I can't list whiff punishes."));
+  else{
+    const r=+R[1],l=C.st.filter(c=>c.su<=r);
+    b2.appendChild(mk("div","tx","They recover for "+r+" frames after a whiff. Your moves with startup i"+r+" or faster (this also needs range and reaction time):"));
+    b2.appendChild(l.length?candTable(l,25):mk("div","tx","None of your moves in the data are fast enough."));
+  }
+  /* 3. hit */
+  const b3=S("If it HITS you");
+  [["On hit",m[5]],["On counter hit",m[6]]].forEach(([n,v])=>{const t=hitMe(v);if(t)b3.appendChild(mk("div","tx",n+": "+t+"."))});
+  if(m[7])b3.appendChild(mk("div","tx","Damage: "+m[7]));
+  if(!b3.children.length)b3.appendChild(mk("div","tx","No hit data for this move."));
+}
+function openMatchup(opp,i){
+  setMode("mu");$("muOpp").value=opp;$("muQ").value="";fillMuMoves();$("muMove").value=String(i);renderMU();
+}
+/* ---------- modes ---------- */
+function render(){if(mode==="fd")renderFD();else if(mode==="cb")renderCB();else if(mode==="mu")renderMU()}
+function setMode(m){
+  mode=m;
+  ["FD","CB","MU","GD"].forEach(k=>$("t"+k).classList.toggle("on",m===k.toLowerCase()));
+  $("fd").classList.toggle("hide",m!=="fd");$("fchips").classList.toggle("hide",m!=="fd");$("cb").classList.toggle("hide",m!=="cb");$("mu").classList.toggle("hide",m!=="mu");$("gd").classList.toggle("hide",m!=="gd");
+  const plain=m==="gd"||m==="mu";
+  $("ctl").style.display=plain?"none":"contents";$("quick").classList.toggle("hide",plain);try{localStorage.setItem("t8mode",m)}catch(e){}$("info").classList.toggle("hide",plain);
+  $("fdctl").style.display=m==="fd"?"contents":"none";$("sec").classList.toggle("hide",m!=="cb");
+  $("q").placeholder=m==="fd"?"Search input, name or notes (e.g. df+3, homing)":"Search combos (words are AND-ed, e.g. f+2+3 ub+3)";
+  if(m==="fd"||m==="cb"){fillChars();render()}else if(m==="mu"){initMU();renderMU()}else runDecoder();
+  setH();window.scrollTo(0,0);
+}
+function setH(){document.documentElement.style.setProperty("--h",$("hd").offsetHeight+"px")}
+$("tFD").onclick=()=>setMode("fd");$("tCB").onclick=()=>setMode("cb");$("tMU").onclick=()=>setMode("mu");$("tGD").onclick=()=>setMode("gd");
+$("foot").textContent="Sources: wavu.wiki (frame data via the tekkendocs mirror; combo pages, clips and glossary from wavu); TKMV.NET YouTube playlists (patch 3.03.02, fetched 2026-12-17) for the TKMV links. Built "+window.BUILT+". Patch version is not recorded in the data, so confirm anything important in practice mode.";
+["q","su","bl","ch","sec"].forEach(id=>$(id).addEventListener("input",render));
+$("reset").onclick=()=>{$("q").value="";$("su").value="";$("bl").value="";$("sec").value="";chSel.value="*";sortCol=null;open.clear();active.clear();document.querySelectorAll("button.f").forEach(b=>b.classList.remove("on"));render();markQuick()};
+window.addEventListener("resize",setH);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MY=[];
+function pickChar(k){if([...chSel.options].some(o=>o.value===k)){chSel.value=k;LS.set("t8ch",k);open.clear();render();markQuick()}}
+function markQuick(){document.querySelectorAll("#quick button").forEach(b=>b.classList.toggle("on",b.dataset.c===chSel.value))}
+MY.filter(k=>D[k]).forEach(k=>{const b=document.createElement("button");b.className="f";b.textContent=D[k].name;b.dataset.c=k;b.onclick=()=>pickChar(k);$("quick").appendChild(b)});
+chSel.addEventListener("input",()=>{LS.set("t8ch",chSel.value);markQuick()});
+const hm=/^(combos:|guide)?(.*)$/.exec(location.hash.slice(1));
+fillChars();
+if(hm&&hm[1]==="guide"){setMode("gd")}
+else if(location.hash.length>1){if(hm&&hm[1]&&D[hm[2]])setMode("cb");if(hm&&D[hm[2]])chSel.value=hm[2];render()}
+else{if(LS.get("t8mode")==="cb")setMode("cb");const sc=LS.get("t8ch")||"alisa";if([...chSel.options].some(o=>o.value===sc))chSel.value=sc;render()}
+markQuick();
+setH();
+</script></body></html>
